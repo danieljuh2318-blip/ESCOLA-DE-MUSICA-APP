@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta inspirada em piano de cauda: ébano, feltro carmim e teclas de marfim */
+  --color-band: #161311;
+  --color-band-foreground: #f6f1e8;
+  --color-band-muted: #aba092;
+  --color-band-surface: #201c19;
+  --color-band-border: #332c27;
+
+  --color-felt: #8f2328;
+  --color-felt-hover: #7c1c21;
+  --color-felt-foreground: #fdf9f3;
+
+  --color-key: #f4efe4;
+  --color-key-hover: #ece4d5;
+  --color-key-foreground: #1d1916;
+
+  /* Tipografia editorial e leitura limpa */
+  --font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--color-band);
+    color: var(--color-band-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+.piano-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.piano-key-shadow {
+  box-shadow:
+    inset 0 -8px 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.piano-key-shadow:hover {
+  box-shadow:
+    inset 0 -4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.felt-key-shadow {
+  box-shadow:
+    inset 0 -10px 20px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.felt-key-shadow:hover {
+  box-shadow:
+    inset 0 -5px 12px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
