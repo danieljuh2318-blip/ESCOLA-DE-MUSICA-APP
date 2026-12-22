@@ -10,12 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlunosRouteImport } from './routes/alunos'
+import { Route as AulasRouteImport } from './routes/aulas'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as MensalidadesRouteImport } from './routes/mensalidades'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ProfessoresRouteImport } from './routes/professores'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunosRoute = AlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AulasRoute = AulasRouteImport.update({
+  id: '/aulas',
+  path: '/aulas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -23,40 +37,88 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MensalidadesRoute = MensalidadesRouteImport.update({
+  id: '/mensalidades',
+  path: '/mensalidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfessoresRoute = ProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/aulas': typeof AulasRoute
   '/auth': typeof AuthRoute
+  '/mensalidades': typeof MensalidadesRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professores': typeof ProfessoresRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/aulas': typeof AulasRoute
   '/auth': typeof AuthRoute
+  '/mensalidades': typeof MensalidadesRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professores': typeof ProfessoresRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/aulas': typeof AulasRoute
   '/auth': typeof AuthRoute
+  '/mensalidades': typeof MensalidadesRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professores': typeof ProfessoresRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/privacidade'
+  fullPaths:
+    | '/'
+    | '/alunos'
+    | '/aulas'
+    | '/auth'
+    | '/mensalidades'
+    | '/privacidade'
+    | '/professores'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/privacidade'
-  id: '__root__' | '/' | '/auth' | '/privacidade'
+  to:
+    | '/'
+    | '/alunos'
+    | '/aulas'
+    | '/auth'
+    | '/mensalidades'
+    | '/privacidade'
+    | '/professores'
+  id:
+    | '__root__'
+    | '/'
+    | '/alunos'
+    | '/aulas'
+    | '/auth'
+    | '/mensalidades'
+    | '/privacidade'
+    | '/professores'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlunosRoute: typeof AlunosRoute
+  AulasRoute: typeof AulasRoute
   AuthRoute: typeof AuthRoute
+  MensalidadesRoute: typeof MensalidadesRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ProfessoresRoute: typeof ProfessoresRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +130,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alunos': {
+      id: '/alunos'
+      path: '/alunos'
+      fullPath: '/alunos'
+      preLoaderRoute: typeof AlunosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aulas': {
+      id: '/aulas'
+      path: '/aulas'
+      fullPath: '/aulas'
+      preLoaderRoute: typeof AulasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mensalidades': {
+      id: '/mensalidades'
+      path: '/mensalidades'
+      fullPath: '/mensalidades'
+      preLoaderRoute: typeof MensalidadesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -82,13 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/professores': {
+      id: '/professores'
+      path: '/professores'
+      fullPath: '/professores'
+      preLoaderRoute: typeof ProfessoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlunosRoute: AlunosRoute,
+  AulasRoute: AulasRoute,
   AuthRoute: AuthRoute,
+  MensalidadesRoute: MensalidadesRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ProfessoresRoute: ProfessoresRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

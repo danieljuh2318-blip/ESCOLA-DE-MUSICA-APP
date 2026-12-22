@@ -13,8 +13,16 @@ Aplicação web para gestão de aulas, alunos, professores e mensalidades da **T
 | Rota | Arquivo | Descrição |
 | --- | --- | --- |
 | `/` | `src/routes/index.tsx` | Página inicial com navegação em formato de teclas de piano |
-| `/auth` | `src/routes/auth.tsx` | Tela de acesso (pronta para integrar autenticação) |
+| `/auth` | `src/routes/auth.tsx` | Tela de acesso e entrada rápida em modo demonstração |
 | `/privacidade` | `src/routes/privacidade.tsx` | Política de Privacidade (base LGPD) |
+| `/aulas` | `src/routes/aulas.tsx` | Agenda semanal agrupada por dia, filtros e status |
+| `/alunos` | `src/routes/alunos.tsx` | Cadastro, busca e gestão de matrículas |
+| `/professores` | `src/routes/professores.tsx` | Equipe docente, instrumentos e carga semanal |
+| `/mensalidades` | `src/routes/mensalidades.tsx` | Controle financeiro, cobranças e baixa de pagamentos |
+
+## Persistência atual
+
+Enquanto o backend definitivo (Firebase / Supabase / API própria) não é conectado, os dados de exemplo e todas as criações/edições ficam isolados em `src/data/schoolStore.ts` com persistência em `localStorage`, facilitando a troca futura sem alterar as telas.
 
 ## Tokens visuais (`src/index.css`)
 
