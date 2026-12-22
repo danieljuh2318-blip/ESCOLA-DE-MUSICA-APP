@@ -62,11 +62,46 @@ export interface Tuition {
   method?: 'Pix' | 'Cartão' | 'Boleto' | 'Dinheiro'
 }
 
+export type SupportRole = 'aluno' | 'professor' | 'secretaria'
+
+export type SupportCategory =
+  | 'agenda'
+  | 'financeiro'
+  | 'pedagogico'
+  | 'sala_equipamento'
+  | 'geral'
+
+export type SupportStatus = 'aberto' | 'em_atendimento' | 'resolvido'
+
+export type SupportPriority = 'normal' | 'alta'
+
+export interface SupportMessage {
+  id: string
+  senderName: string
+  senderRole: SupportRole
+  body: string
+  createdAt: string
+}
+
+export interface SupportTicket {
+  id: string
+  subject: string
+  category: SupportCategory
+  requesterName: string
+  requesterRole: Exclude<SupportRole, 'secretaria'>
+  status: SupportStatus
+  priority: SupportPriority
+  createdAt: string
+  updatedAt: string
+  messages: SupportMessage[]
+}
+
 export interface SchoolDatabase {
   students: Student[]
   teachers: Teacher[]
   lessons: Lesson[]
   tuitions: Tuition[]
+  tickets: SupportTicket[]
 }
 
 export const DAYS_OF_WEEK: { key: DayOfWeek; label: string; short: string }[] = [

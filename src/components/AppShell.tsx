@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { to: '/alunos' as const, label: 'Alunos' },
   { to: '/professores' as const, label: 'Professores' },
   { to: '/mensalidades' as const, label: 'Mensalidades' },
+  { to: '/atendimento' as const, label: 'Atendimento' },
 ]
 
 export function AppShell({ title, eyebrow, description, action, children }: AppShellProps) {

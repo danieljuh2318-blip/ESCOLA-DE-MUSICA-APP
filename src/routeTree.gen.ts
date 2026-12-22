@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlunosRouteImport } from './routes/alunos'
+import { Route as AtendimentoRouteImport } from './routes/atendimento'
 import { Route as AulasRouteImport } from './routes/aulas'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as MensalidadesRouteImport } from './routes/mensalidades'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const AlunosRoute = AlunosRouteImport.update({
   id: '/alunos',
   path: '/alunos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtendimentoRoute = AtendimentoRouteImport.update({
+  id: '/atendimento',
+  path: '/atendimento',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AulasRoute = AulasRouteImport.update({
@@ -56,6 +62,7 @@ const ProfessoresRoute = ProfessoresRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alunos': typeof AlunosRoute
+  '/atendimento': typeof AtendimentoRoute
   '/aulas': typeof AulasRoute
   '/auth': typeof AuthRoute
   '/mensalidades': typeof MensalidadesRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alunos': typeof AlunosRoute
+  '/atendimento': typeof AtendimentoRoute
   '/aulas': typeof AulasRoute
   '/auth': typeof AuthRoute
   '/mensalidades': typeof MensalidadesRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/alunos': typeof AlunosRoute
+  '/atendimento': typeof AtendimentoRoute
   '/aulas': typeof AulasRoute
   '/auth': typeof AuthRoute
   '/mensalidades': typeof MensalidadesRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/alunos'
+    | '/atendimento'
     | '/aulas'
     | '/auth'
     | '/mensalidades'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/alunos'
+    | '/atendimento'
     | '/aulas'
     | '/auth'
     | '/mensalidades'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/alunos'
+    | '/atendimento'
     | '/aulas'
     | '/auth'
     | '/mensalidades'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlunosRoute: typeof AlunosRoute
+  AtendimentoRoute: typeof AtendimentoRoute
   AulasRoute: typeof AulasRoute
   AuthRoute: typeof AuthRoute
   MensalidadesRoute: typeof MensalidadesRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/alunos'
       fullPath: '/alunos'
       preLoaderRoute: typeof AlunosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atendimento': {
+      id: '/atendimento'
+      path: '/atendimento'
+      fullPath: '/atendimento'
+      preLoaderRoute: typeof AtendimentoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aulas': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlunosRoute: AlunosRoute,
+  AtendimentoRoute: AtendimentoRoute,
   AulasRoute: AulasRoute,
   AuthRoute: AuthRoute,
   MensalidadesRoute: MensalidadesRoute,

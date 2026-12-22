@@ -19,6 +19,7 @@ Aplicação web para gestão de aulas, alunos, professores e mensalidades da **T
 | `/alunos` | `src/routes/alunos.tsx` | Cadastro, busca e gestão de matrículas |
 | `/professores` | `src/routes/professores.tsx` | Equipe docente, instrumentos e carga semanal |
 | `/mensalidades` | `src/routes/mensalidades.tsx` | Controle financeiro, cobranças e baixa de pagamentos |
+| `/atendimento` | `src/routes/atendimento.tsx` | Canal de atendimento direto para alunos e professores |
 
 ## Persistência atual
 

@@ -43,20 +43,22 @@ function Index() {
       >
         <Link
           to="/auth"
-          className="felt-key-shadow flex h-28 flex-[2] items-end rounded-b-lg bg-felt px-6 pb-5 text-lg font-semibold text-felt-foreground transition-all duration-150 ease-out hover:translate-y-0.5 hover:bg-felt-hover active:translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-felt-foreground"
+          className="felt-key-shadow flex h-28 flex-[2] items-end rounded-b-lg bg-felt px-5 pb-5 text-lg font-semibold text-felt-foreground transition-all duration-150 ease-out hover:translate-y-0.5 hover:bg-felt-hover active:translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-felt-foreground sm:px-6"
         >
           Entrar
         </Link>
         <Link
+          to="/atendimento"
+          className="piano-key-shadow flex h-28 flex-1 items-end rounded-b-lg bg-key px-4 pb-5 text-sm font-medium text-key-foreground transition-all duration-150 ease-out hover:translate-y-0.5 hover:bg-key-hover active:translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-key-foreground sm:px-6"
+        >
+          Atendimento
+        </Link>
+        <Link
           to="/privacidade"
-          className="piano-key-shadow flex h-28 flex-1 items-end rounded-b-lg bg-key px-6 pb-5 text-sm font-medium text-key-foreground transition-all duration-150 ease-out hover:translate-y-0.5 hover:bg-key-hover active:translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-key-foreground"
+          className="piano-key-shadow flex h-28 flex-1 items-end rounded-b-lg bg-key px-4 pb-5 text-sm font-medium text-key-foreground transition-all duration-150 ease-out hover:translate-y-0.5 hover:bg-key-hover active:translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-key-foreground sm:px-6"
         >
           Privacidade
         </Link>
-        <div
-          aria-hidden="true"
-          className="piano-key-shadow hidden h-28 flex-1 rounded-b-lg bg-key sm:block"
-        />
         <div
           aria-hidden="true"
           className="piano-key-shadow hidden h-28 flex-1 rounded-b-lg bg-key sm:block"

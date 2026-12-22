@@ -4,6 +4,11 @@ import type {
   LessonStatus,
   SchoolDatabase,
   Student,
+  SupportCategory,
+  SupportPriority,
+  SupportRole,
+  SupportStatus,
+  SupportTicket,
   Teacher,
   Tuition,
   TuitionStatus,
@@ -277,6 +282,102 @@ const INITIAL_DB: SchoolDatabase = {
       status: 'pendente',
     },
   ],
+  tickets: [
+    {
+      id: 'c-1',
+      subject: 'Remarcação da aula de piano de quarta',
+      category: 'agenda',
+      requesterName: 'Lucas Ferreira',
+      requesterRole: 'aluno',
+      status: 'em_atendimento',
+      priority: 'normal',
+      createdAt: '2026-12-21T14:20:00Z',
+      updatedAt: '2026-12-21T16:05:00Z',
+      messages: [
+        {
+          id: 'cm-1',
+          senderName: 'Lucas Ferreira',
+          senderRole: 'aluno',
+          body: 'Olá! Terei um compromisso na escola na quarta às 15h. Consigo passar a aula para sexta no mesmo horário?',
+          createdAt: '2026-12-21T14:20:00Z',
+        },
+        {
+          id: 'cm-2',
+          senderName: 'Secretaria',
+          senderRole: 'secretaria',
+          body: 'Oi, Lucas! Já consultei a agenda do Prof. Theo. Sexta às 15h está livre na Sala 01 — pode confirmar se prefere esse horário?',
+          createdAt: '2026-12-21T16:05:00Z',
+        },
+      ],
+    },
+    {
+      id: 'c-2',
+      subject: 'Afinação do piano de cauda — Sala 01',
+      category: 'sala_equipamento',
+      requesterName: 'Beatriz Lemos',
+      requesterRole: 'professor',
+      status: 'aberto',
+      priority: 'alta',
+      createdAt: '2026-12-22T10:15:00Z',
+      updatedAt: '2026-12-22T10:15:00Z',
+      messages: [
+        {
+          id: 'cm-3',
+          senderName: 'Beatriz Lemos',
+          senderRole: 'professor',
+          body: 'Notei uma leve desafinação nas teclas agudas (Lá5 e Si5) durante o ensaio do recital. Vale agendar o afinador antes de sábado.',
+          createdAt: '2026-12-22T10:15:00Z',
+        },
+      ],
+    },
+    {
+      id: 'c-3',
+      subject: 'Segunda via da mensalidade de dezembro',
+      category: 'financeiro',
+      requesterName: 'Pedro Henrique Alves',
+      requesterRole: 'aluno',
+      status: 'aberto',
+      priority: 'normal',
+      createdAt: '2026-12-22T11:40:00Z',
+      updatedAt: '2026-12-22T11:40:00Z',
+      messages: [
+        {
+          id: 'cm-4',
+          senderName: 'Pedro Henrique Alves',
+          senderRole: 'aluno',
+          body: 'Bom dia! Perdi o prazo do dia 15. Podem me enviar a chave Pix ou código atualizado para quitar ainda hoje?',
+          createdAt: '2026-12-22T11:40:00Z',
+        },
+      ],
+    },
+    {
+      id: 'c-4',
+      subject: 'Partituras para o repertório de MPB',
+      category: 'pedagogico',
+      requesterName: 'Camila Andrade',
+      requesterRole: 'professor',
+      status: 'resolvido',
+      priority: 'normal',
+      createdAt: '2026-12-18T15:00:00Z',
+      updatedAt: '2026-12-19T09:30:00Z',
+      messages: [
+        {
+          id: 'cm-5',
+          senderName: 'Camila Andrade',
+          senderRole: 'professor',
+          body: 'Preciso imprimir 4 cópias do arranjo de "Águas de Março" para a aula de canto de sexta.',
+          createdAt: '2026-12-18T15:00:00Z',
+        },
+        {
+          id: 'cm-6',
+          senderName: 'Secretaria',
+          senderRole: 'secretaria',
+          body: 'Pronto, Camila! As cópias já estão na pasta da Sala 02.',
+          createdAt: '2026-12-19T09:30:00Z',
+        },
+      ],
+    },
+  ],
 }
 
 function readDb(): SchoolDatabase {
@@ -290,6 +391,7 @@ function readDb(): SchoolDatabase {
       students: Array.isArray(parsed.students) ? parsed.students : INITIAL_DB.students,
       lessons: Array.isArray(parsed.lessons) ? parsed.lessons : INITIAL_DB.lessons,
       tuitions: Array.isArray(parsed.tuitions) ? parsed.tuitions : INITIAL_DB.tuitions,
+      tickets: Array.isArray(parsed.tickets) ? parsed.tickets : INITIAL_DB.tickets,
     }
   } catch {
     return INITIAL_DB
@@ -431,6 +533,98 @@ export function useSchoolStore() {
     setDb((prev) => ({ ...prev, tuitions: prev.tuitions.filter((m) => m.id !== id) }))
   }, [])
 
+  const addTicket = useCallback(
+    (input: {
+      subject: string
+      category: SupportCategory
+      requesterName: string
+      requesterRole: Exclude<SupportRole, 'secretaria'>
+      priority: SupportPriority
+      body: string
+    }) => {
+      const now = new Date().toISOString()
+      const newTicket: SupportTicket = {
+        id: createId('c'),
+        subject: input.subject,
+        category: input.category,
+        requesterName: input.requesterName,
+        requesterRole: input.requesterRole,
+        status: 'aberto',
+        priority: input.priority,
+        createdAt: now,
+        updatedAt: now,
+        messages: [
+          {
+            id: createId('cm'),
+            senderName: input.requesterName,
+            senderRole: input.requesterRole,
+            body: input.body,
+            createdAt: now,
+          },
+        ],
+      }
+      setDb((prev) => ({ ...prev, tickets: [newTicket, ...prev.tickets] }))
+      return newTicket
+    },
+    [],
+  )
+
+  const addTicketMessage = useCallback(
+    (
+      ticketId: string,
+      input: {
+        senderName: string
+        senderRole: SupportRole
+        body: string
+      },
+    ) => {
+      const now = new Date().toISOString()
+      setDb((prev) => ({
+        ...prev,
+        tickets: prev.tickets.map((ticket) => {
+          if (ticket.id !== ticketId) return ticket
+          const nextStatus: SupportStatus =
+            ticket.status === 'aberto' && input.senderRole === 'secretaria'
+              ? 'em_atendimento'
+              : ticket.status
+          return {
+            ...ticket,
+            status: nextStatus,
+            updatedAt: now,
+            messages: [
+              ...ticket.messages,
+              {
+                id: createId('cm'),
+                senderName: input.senderName,
+                senderRole: input.senderRole,
+                body: input.body,
+                createdAt: now,
+              },
+            ],
+          }
+        }),
+      }))
+    },
+    [],
+  )
+
+  const updateTicketStatus = useCallback((id: string, status: SupportStatus) => {
+    const now = new Date().toISOString()
+    setDb((prev) => ({
+      ...prev,
+      tickets: prev.tickets.map((ticket) =>
+        ticket.id === id ? { ...ticket, status, updatedAt: now } : ticket,
+      ),
+    }))
+  }, [])
+
+  const deleteTicket = useCallback((id: string) => {
+    setDb((prev) => ({
+      ...prev,
+      tickets: prev.tickets.filter((ticket) => ticket.id !== id),
+    }))
+  }, [])
+
   const resetDemoData = useCallback(() => {
     setDb(INITIAL_DB)
   }, [])
@@ -448,6 +642,10 @@ export function useSchoolStore() {
     addTuition,
     updateTuitionStatus,
     deleteTuition,
+    addTicket,
+    addTicketMessage,
+    updateTicketStatus,
+    deleteTicket,
     resetDemoData,
   }
 }
